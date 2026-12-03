@@ -507,7 +507,7 @@ public class GameForm : Form
 
         if (boss != null)
         {
-            const float bx = 90, by = 54, bw = W - 110, bh = 9;
+            const float bx = 115, by = 54, bw = W - 130, bh = 9;
             g.DrawString("BOSS", smallFont, Brushes.OrangeRed, bx - 40, by - 4);
             using var back = new SolidBrush(Color.FromArgb(70, 70, 90));
             g.FillRectangle(back, bx, by, bw, bh);
