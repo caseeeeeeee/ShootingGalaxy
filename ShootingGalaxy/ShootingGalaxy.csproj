@@ -9,4 +9,11 @@
     <RootNamespace>ShootingGalaxy</RootNamespace>
   </PropertyGroup>
 
+  <!-- Show GameForm.*.cs nested under GameForm.cs in Visual Studio -->
+  <ItemGroup>
+    <Compile Update="Forms\GameForm.*.cs">
+      <DependentUpon>GameForm.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
 </Project>

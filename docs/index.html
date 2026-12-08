@@ -217,11 +217,10 @@ function defeatBoss() {
   score += 5000 * stage;
   boss = null;
   bullets = bullets.filter(x => !x.enemy);
-  if (life < MAX_LIFE) life++;
-  stage++;
-  nextBossScore = score + 6000 + stage * 1000;
-  framesSinceBoss = 0; phase = "normal";
-  showBanner(`BOSS CLEAR!  STAGE ${stage}`);
+  // Defeating the boss clears the game.
+  enemies = [];
+  phase = "normal";
+  state = "clear";
 }
 
 function handlePlayerDamage() {
@@ -294,6 +293,11 @@ function draw() {
     centered("GAME OVER", 40, "white", H / 2 - 50);
     centered(`FINAL SCORE  ${score}   (STAGE ${stage})`, 16, HELP, H / 2 + 5);
     centered("PRESS ENTER TO RETRY", 16, "white", H / 2 + 40);
+  }
+  if (state === "clear") {
+    centered("GAME CLEAR!", 40, Math.floor(frame / 20) % 2 === 0 ? HELP : "white", H / 2 - 50);
+    centered(`FINAL SCORE  ${score}`, 16, HELP, H / 2 + 5);
+    centered("PRESS ENTER TO PLAY AGAIN", 16, "white", H / 2 + 40);
   }
 }
 

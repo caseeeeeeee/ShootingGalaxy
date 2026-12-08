@@ -1,3 +1,5 @@
+using ShootingGalaxy.Forms;
+
 namespace ShootingGalaxy;
 
 internal static class Program
